@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@import 'leaflet/dist/leaflet.css';
+@import 'leaflet/dist/leaflet.css';
+
+@theme {
+  --color-brand-orange: #ff6a00;
+  --color-brand-yellow: #fff3db;
+  --color-brand-green: #79d628;
+  --color-brand-green-dark: #63b320;
+  --color-brand-red: #ef4444;
+  --color-charcoal: #020617;
+  
+  --font-handdrawn: 'Patrick Hand', cursive;
+  
+  --color-forest-light: #059669;
+  --color-forest: #10b981;
+  --color-forest-dark: #047857;
+  --color-forest-deep: #064e3b;
+  --color-fresh-light: #d9f99d;
+  --color-fresh: #84cc16;
+  --color-fresh-dark: #4d7c0f;
+  --color-warm-light: #fed7aa;
+  --color-warm: #f97316;
+  --color-warm-dark: #ea580c;
+  --color-cream: #06110b;
+  --color-bg-primary: #020617;
+}
+
+@layer base {
+  body {
+    @apply text-charcoal antialiased;
+    background-color: var(--color-bg-primary);
+    font-family: 'Nunito', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Patrick Hand', cursive;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer utilities {
+  .handdrawn-btn {
+    @apply bg-charcoal text-white font-handdrawn text-xl px-8 py-3 uppercase tracking-wider relative inline-block transition-transform hover:scale-105 active:scale-95;
+    box-shadow: -4px 4px 0px 0px var(--color-brand-orange);
+    border: 2px solid var(--color-charcoal);
+  }
+  
+  .handdrawn-btn-orange {
+    @apply bg-brand-orange text-white font-handdrawn text-xl px-8 py-3 uppercase tracking-wider relative inline-block transition-transform hover:scale-105 active:scale-95;
+    box-shadow: -4px 4px 0px 0px var(--color-charcoal);
+    border: 2px solid var(--color-charcoal);
+  }
+
+  .handdrawn-card {
+    @apply bg-brand-orange text-charcoal border-[3px] border-charcoal rounded-xl relative;
+    box-shadow: -6px 6px 0px 0px var(--color-charcoal);
+  }
+  
+  .handdrawn-input {
+    @apply border-2 border-charcoal rounded-none px-4 py-3 font-semibold focus:outline-none focus:ring-0 focus:border-brand-orange transition-colors;
+    box-shadow: -3px 3px 0px 0px rgba(0,0,0,0.1);
+  }
+
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/40 shadow-lg rounded-2xl hover:shadow-xl transition-all duration-300;
+  }
+  
+  .glass-card-dark {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10 shadow-lg rounded-3xl transition-all duration-300;
+  }
+
+  .interactive-card {
+    @apply bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-forest to-emerald-400 font-extrabold;
+  }
+
+  .gradient-text-warm {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-amber-400 font-extrabold;
+  }
+
+  .hero-banner {
+    @apply relative overflow-hidden rounded-3xl shadow-2xl;
+  }
+
+  .hero-overlay {
+    @apply absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/60 to-transparent;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
